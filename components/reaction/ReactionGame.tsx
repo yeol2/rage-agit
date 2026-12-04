@@ -81,8 +81,11 @@ interface RegisterResult {
 
 export function ReactionGame({
   onRegistered,
+  closed = false,
 }: {
   onRegistered: (ranking: ReactionRankEntry[], memberId: string) => void;
+  /** 이벤트 종료 — 화면만 흐리게 보여주고 BGM 은 아예 안 붙인다(2026-12-04). */
+  closed?: boolean;
 }) {
   const [phase, setPhase] = useState<Phase>('idle');
   const [times, setTimes] = useState<number[]>([]);
@@ -311,7 +314,7 @@ export function ReactionGame({
         }`}
       >
         {/* 왼쪽 위 BGM 음량(START 화면부터 결과까지 계속). 늘 첫 자식이라 단계가 바뀌어도 다시 안 붙는다. */}
-        <BgmControl />
+        {!closed && <BgmControl />}
         {playing && (
           // 폰에선 왼쪽 위 음량 게이지와 겹치지 않게 진행 막대를 조금 내린다(top-14).
           <div className="absolute left-0 right-0 top-14 flex justify-center gap-2 sm:top-5 lg:top-8" aria-label={`${roundNo} / ${REACTION_ROUNDS} 회차`}>
