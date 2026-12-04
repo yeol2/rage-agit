@@ -11,7 +11,7 @@ import { ReactionRanking } from './ReactionRanking';
 //
 // 랭킹은 페이지를 그릴 때가 아니라 브라우저에서 /api/reaction 으로 받는다(2026-11-19). 페이지는 1시간마다
 // 한 번만 그려지고, 랭킹 응답은 CDN 이 15초씩 들고 있어서 접속이 몰려도 서버 계산(CPU)이 거의 안 든다.
-export function ReactionPlayground() {
+export function ReactionPlayground({ closed = false }: { closed?: boolean }) {
   const [ranking, setRanking] = useState<ReactionRankEntry[] | null>(null);
   const [myMemberId, setMyMemberId] = useState<string | null>(null);
 
@@ -34,6 +34,7 @@ export function ReactionPlayground() {
   return (
     <div className="space-y-10">
       <ReactionGame
+        closed={closed}
         onRegistered={(nextRanking, memberId) => {
           setRanking(nextRanking);
           setMyMemberId(memberId);

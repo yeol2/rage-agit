@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
 import { ReactionPlayground } from '@/components/reaction/ReactionPlayground';
+import { ReactionClosedOverlay } from '@/components/reaction/ReactionClosedOverlay';
 import { siteConfig } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
@@ -19,6 +20,9 @@ export default function ReactionPage() {
   return (
     <main className="min-h-screen">
       <Nav />
+      {/* 반응속도 이벤트 종료(2026-12-04): 본문 전체를 흐리게 덮고 클릭·키보드 포커스를 막는다(inert).
+          메뉴바는 그대로 둬서 다른 페이지로 나갈 수 있게 한다. React 18 은 inert={true} 를 그리지 않아서 빈 문자열로 넘긴다(타입은 boolean 이라 우회). */}
+      <div {...({ inert: '' } as object)} aria-hidden="true" className="pointer-events-none select-none blur-md">
       {/* 모든 칸(제목·배너·설명·경기장·랭킹)을 사이트 폭(max-w-shell, 메뉴바와 같은 좌우선)에 맞춘다(2026-11-16 사용자 요청). */}
       <div className="mx-auto max-w-shell px-5 pb-16 pt-16 sm:px-8">
       <section>
@@ -41,10 +45,13 @@ export default function ReactionPage() {
       </section>
 
       <div className="mt-10">
-        <ReactionPlayground />
+        <ReactionPlayground closed />
       </div>
       </div>
       <Footer />
+      </div>
+
+      <ReactionClosedOverlay />
     </main>
   );
 }
