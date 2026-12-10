@@ -7,6 +7,8 @@
  */
 export interface ReactionWinner {
   rank: 1 | 2 | 3;
+  /** members.id — 리더보드·클랜원 화면에서 뱃지를 붙일 사람을 찾는다. */
+  memberId: string;
   name: string;
   tier: number;
   /** 우승 기록 — 그 판 5회 평균(ms). */
@@ -23,6 +25,7 @@ export interface ReactionWinner {
 export const REACTION_WINNERS: ReactionWinner[] = [
   {
     rank: 1,
+    memberId: '1cdc63f7-2ec8-43a8-b44b-2563bcc2b03a',
     name: 'Ez_Gimli',
     tier: 2,
     avgMs: 134,
@@ -33,6 +36,7 @@ export const REACTION_WINNERS: ReactionWinner[] = [
   },
   {
     rank: 2,
+    memberId: 'dfea7ae2-42f3-43af-b53d-57c36164e1d5',
     name: 'Ez_Jimin',
     tier: 3,
     avgMs: 135,
@@ -43,6 +47,7 @@ export const REACTION_WINNERS: ReactionWinner[] = [
   },
   {
     rank: 3,
+    memberId: 'e23c0e9d-b4e6-4b53-90c9-2c91ce949818',
     name: 'Ez_Arakis',
     tier: 3,
     avgMs: 144,
@@ -52,3 +57,10 @@ export const REACTION_WINNERS: ReactionWinner[] = [
     comment: '144hz',
   },
 ];
+
+/** 반응속도 1등 — 뱃지(빨강! 초록! 노랑!)를 받는 사람. */
+export const REACTION_CHAMPION = REACTION_WINNERS[0];
+
+export function isReactionChampion(memberId: string): boolean {
+  return memberId === REACTION_CHAMPION.memberId;
+}

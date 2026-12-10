@@ -4,6 +4,8 @@ import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { TrophySquare } from '@/components/TrophySquare';
 import { WinBadge } from '@/components/WinBadge';
+import { ReactionChampionBadge } from '@/components/badges/ReactionChampionBadge';
+import { isReactionChampion } from '@/lib/reactionResults';
 import { TIER_GROUPS, type TierGroup } from '@/lib/dashboardData';
 import { formatCountdown, nextScrimDate } from '@/lib/nextScrim';
 import {
@@ -835,6 +837,7 @@ export function TierRankingPodium({
                             count={member.crabKingCount}
                             className="text-[13px] sm:text-sm"
                           />
+                          <ReactionChampionBadge memberId={member.memberId} />
                         </div>
                       </>
                     )}
@@ -1006,15 +1009,17 @@ export function TierRankingPodium({
                         </span>
                         <TierBadge tier={member.tier} className="justify-self-start" />
                         {/* 뱃지 줄 — 왼쪽부터 하나씩 채운다. 뱃지가 늘어도 앞의
-                            것들 자리는 그대로다. */}
-                        <span className="flex min-w-0 items-center gap-1.5">
+                            것들 자리는 그대로다. 폰에선 칸이 3rem 이라 뱃지 두 개면
+                            점수 칸을 넘는다 — 간격을 없애고 육각 틀끼리 맞닿게
+                            붙여서(육각 양옆 여백만큼 겹침) 점수 글자 앞 빈자리 안에 둔다. */}
+                        <span className="flex min-w-0 items-center -space-x-1 sm:gap-1.5 sm:space-x-0">
                           <WinBadge
                             count={member.winCount}
                             className="text-[13px] sm:text-[15px]"
                             none={
                               // 우승도 뱃지도 없을 때만 빈 칸을 '-' 로 채운다.
                               // 뱃지가 있는데 '-' 가 앞에 붙으면 없는 것처럼 읽힌다.
-                              member.crabKingCount === 0 ? (
+                              member.crabKingCount === 0 && !isReactionChampion(member.memberId) ? (
                                 <span className="text-sm text-menu">-</span>
                               ) : null
                             }
@@ -1024,6 +1029,7 @@ export function TierRankingPodium({
                             count={member.crabKingCount}
                             className="text-[13px] sm:text-[15px]"
                           />
+                          <ReactionChampionBadge memberId={member.memberId} />
                         </span>
                         <span className="text-right tabular-nums">
                           <MetricValue
