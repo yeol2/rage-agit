@@ -116,21 +116,13 @@ export const siteConfig = {
     items: [
       { label: '내전 기록', href: '/matches', ready: true, hint: '세션별 경기 결과' },
       { label: '클랜원', href: '/members', ready: true, hint: '개인 전적·6각형' },
-      { label: '반응속도 테스트', href: '/reaction', ready: true, hint: '초록불에 클릭!' },
+      { label: '반응속도 테스트', href: '/reaction', ready: true, hint: '1·2·3등 발표!' },
     ] as NavLinkItem[],
   },
 
   reaction: {
     eyebrow: 'PLAYGROUND · REACTION',
     heading: '반응속도 테스트',
-    // 랭킹표는 상위 rankingLimit 명만 보여준다(2026-11-16 사용자 요청) — 제목 숫자와 같이 바꿀 것.
-    rankingHeading: '반응속도 랭킹 TOP 20',
-    rankingLimit: 20,
-    // 상금 이벤트. 마감(KST 11월 30일 끝) 지나면 배너가 저절로 사라진다. 금액은 안 적는다.
-    prize: {
-      endsAt: '2026-12-01T00:00:00+09:00',
-      text: '11월 30일까지 전체 1등에게는 상금이 있어요! 코드가 뿌린다!',
-    },
   },
 
   hero: {

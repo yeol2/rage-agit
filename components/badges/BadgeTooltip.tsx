@@ -37,6 +37,11 @@ export interface BadgeTooltipProps {
   statLine?: ReactNode;
   /** 말풍선을 찾을 때 쓰는 이름(테스트·스크린리더). */
   testId: string;
+  /**
+   * 펴는 방향. 기본은 위. 반응속도 시상대처럼 위가 잘리는 상자(overflow-hidden) 맨 위에
+   * 놓인 뱃지는 아래로 편다.
+   */
+  placement?: 'top' | 'bottom';
 }
 
 export function BadgeTooltip({
@@ -47,13 +52,14 @@ export function BadgeTooltip({
   medalLine,
   statLine,
   testId,
+  placement = 'top',
 }: BadgeTooltipProps) {
   return (
     <>
       <span
         role="tooltip"
         data-testid={testId}
-        className="pointer-events-none absolute bottom-full left-1/2 z-[70] mb-2 flex w-max max-w-[17rem] -translate-x-1/2 flex-col items-center rounded-xl border border-white/10 px-4 py-3 text-center opacity-0 shadow-xl transition-opacity group-hover:opacity-100"
+        className={`pointer-events-none absolute left-1/2 z-[70] ${placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'} flex w-max max-w-[17rem] -translate-x-1/2 flex-col items-center rounded-xl border border-white/10 px-4 py-3 text-center opacity-0 shadow-xl transition-opacity group-hover:opacity-100`}
         style={{ background: TOOLTIP_BG }}
       >
         <b className="text-sm font-bold leading-tight text-foreground">[{name}]</b>

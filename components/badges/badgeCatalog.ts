@@ -9,7 +9,7 @@
  * components/WinBadge.tsx 가 따로 들고 있다.
  */
 export type TrophyKind = 'scrimWin' | 'crabKing';
-export type BadgeKey = TrophyKind;
+export type BadgeKey = TrophyKind | 'reactionChampion';
 
 export interface BadgeCopy {
   name: string;
@@ -29,6 +29,13 @@ export const BADGE_COPY: Record<BadgeKey, BadgeCopy> = {
     name: '꽃게들의 왕',
     quip: '내가 "킹" 크랩이다',
     description: '저티어 내전 종합 1등',
+  },
+  // 반응속도 테스트(2026-11 이벤트) 1등 — 진짜 신호등처럼 검정 몸체, 초록불만 켜짐. 한 사람만 받는다.
+  reactionChampion: {
+    // 이름은 일부러 초록·노랑 순서가 뒤집혀 있다(2026-12-10 사용자 문구). 오타 아님.
+    name: '빨강! 초록! 노랑!',
+    quip: '3...2...1...',
+    description: '반응속도 테스트 1등 (2026년 11월)',
   },
 };
 
