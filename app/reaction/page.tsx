@@ -21,10 +21,11 @@ export const metadata: Metadata = {
 const PODIUM_ORDER: ReactionWinner['rank'][] = [2, 1, 3];
 
 const PILLAR_HEIGHT: Record<ReactionWinner['rank'], string> = {
-  // 폰에선 5회 기록이 두세 줄로 접혀 기둥 안 내용이 길다 — 그래서 폰 높이가 더 크다.
-  1: 'min-h-[20rem] sm:min-h-[17rem]',
-  2: 'min-h-[17.5rem] sm:min-h-[13.5rem]',
-  3: 'min-h-[15.5rem] sm:min-h-[11rem]',
+  // 기둥 안 내용(등수·기록·5회·날짜)이 PC 약 13rem, 폰 약 15rem 이다. 가장 낮은 3등도 그보다 커야
+  // 높이 차이가 그대로 보인다 — 내용보다 작게 잡으면 2·3등이 내용 높이로 늘어나 같아진다.
+  1: 'min-h-[21rem] sm:min-h-[19.5rem]',
+  2: 'min-h-[18rem] sm:min-h-[16rem]',
+  3: 'min-h-[15.5rem] sm:min-h-[13.5rem]',
 };
 
 const MEDAL_TEXT: Record<ReactionWinner['rank'], string> = {
@@ -84,20 +85,20 @@ function PodiumColumn({ winner }: { winner: ReactionWinner }) {
 
       {/* 기둥 — 등수와 우승 기록 */}
       <div
-        className={`mt-4 flex w-full flex-col items-center rounded-t-2xl border border-b-0 px-2 pb-5 pt-4 sm:px-4 ${MEDAL_BORDER[rank]} ${MEDAL_GRADIENT[rank]} ${PILLAR_HEIGHT[rank]}`}
+        className={`mt-4 flex w-full flex-col items-center rounded-t-2xl border border-b-0 px-2 pb-4 pt-4 sm:px-4 ${MEDAL_BORDER[rank]} ${MEDAL_GRADIENT[rank]} ${PILLAR_HEIGHT[rank]}`}
       >
         <span
           className={`flex h-9 w-9 items-center justify-center rounded-full text-lg font-black sm:h-11 sm:w-11 sm:text-xl ${MEDAL_BADGE[rank]}`}
         >
           {rank}
         </span>
-        <p className={`mt-3 font-black tabular-nums leading-none ${MEDAL_TEXT[rank]} ${rank === 1 ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl'}`}>
+        <p className={`mt-2.5 font-black tabular-nums leading-none ${MEDAL_TEXT[rank]} ${rank === 1 ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl'}`}>
           {winner.avgMs}
           <span className="ml-0.5 text-base font-bold sm:text-lg">ms</span>
         </p>
         <p className="mt-1.5 text-[11px] text-menu sm:text-xs">5회 평균</p>
 
-        <ul className="mt-4 flex flex-wrap justify-center gap-1">
+        <ul className="mt-3 flex flex-wrap justify-center gap-1">
           {winner.times.map((ms, i) => (
             <li
               key={i}
@@ -109,7 +110,7 @@ function PodiumColumn({ winner }: { winner: ReactionWinner }) {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[11px] text-menu sm:text-xs">{formatDate(winner.achievedAt)} 기록</p>
+        <p className="mt-2.5 text-[11px] text-menu sm:text-xs">{formatDate(winner.achievedAt)} 기록</p>
       </div>
     </div>
   );
@@ -218,6 +219,16 @@ export default function ReactionPage() {
               const winner = byRank.get(rank);
               return winner ? <PodiumColumn key={rank} winner={winner} /> : null;
             })}
+          </div>
+
+          {/* 무대 발판 — 시상대가 상자 아래 끝에서 잘린 것처럼 보이지 않게, 그 위에 서 있는 바닥을 깐다.
+              윗면(밝은 테두리) + 앞면(아래로 어두워짐), 조명이 떨어지는 자리엔 빛이 고인다. */}
+          <div aria-hidden="true" className="relative -mx-3 sm:-mx-10">
+            <div className="h-3 border-t border-white/20 bg-[linear-gradient(180deg,#34343F,#23232C)] sm:h-4" />
+            <div className="h-12 bg-[linear-gradient(180deg,#1C1C24,#15151C)] sm:h-16" />
+            <div className="absolute left-1/2 top-0 h-10 w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,224,120,0.35),transparent)] blur-md" />
+            <div className="absolute left-[18%] top-0 h-6 w-[30%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,224,120,0.2),transparent)] blur-md" />
+            <div className="absolute left-[82%] top-0 h-6 w-[30%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(255,224,120,0.2),transparent)] blur-md" />
           </div>
         </section>
       </div>
