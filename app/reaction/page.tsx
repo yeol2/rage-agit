@@ -2,9 +2,7 @@ import type { Metadata } from 'next';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
 import { TierBadge } from '@/components/TierBadge';
-import { BadgeTooltip } from '@/components/badges/BadgeTooltip';
-import { BADGE_COPY } from '@/components/badges/badgeCatalog';
-import { HexFrame } from '@/components/badges/HexFrame';
+import { ReactionChampionBadge } from '@/components/badges/ReactionChampionBadge';
 import { Fireworks } from '@/components/reaction/Fireworks';
 import { MEDAL_BADGE, MEDAL_BORDER, MEDAL_GRADIENT } from '@/lib/medalStyles';
 import { REACTION_WINNERS, type ReactionWinner } from '@/lib/reactionResults';
@@ -40,14 +38,6 @@ function formatDate(iso: string) {
   return `${kst.getUTCMonth() + 1}월 ${kst.getUTCDate()}일`;
 }
 
-// 육각 테두리는 신호등 테두리와 같은 짙은 회색 — 검정은 사이트 배경에 묻혀서 안 보였다(2026-12-10 사용자 결정).
-const CHAMPION_FRAME = "#6E6E7A";
-
-// 반응속도 1등 뱃지 그림 — 검정 신호등, 빨강·노랑은 꺼지고 초록불만 켜짐(2026-12-10 사용자 선택).
-function ChampionArt({ alt = '반응속도 1등 뱃지' }: { alt?: string }) {
-  return <img src="/badges/reaction-champion.svg" alt={alt} className="h-full w-full" />;
-}
-
 function PodiumColumn({ winner }: { winner: ReactionWinner }) {
   const { rank } = winner;
   const fastest = Math.min(...winner.times);
@@ -56,27 +46,14 @@ function PodiumColumn({ winner }: { winner: ReactionWinner }) {
     <div className="flex min-w-0 flex-col items-center">
       {/* 받침대 위 — 1등만 뱃지, 그 아래 이름·티어·한 줄 평 */}
       {rank === 1 && (
-        // 마우스를 올리면 다른 뱃지처럼 설명표가 뜬다. 시상대 상자가 위를 잘라서 아래로 편다.
-        <div className="group relative mb-3 cursor-help">
-          <span className="block drop-shadow-[0_0_18px_rgba(255,224,77,0.55)]">
-            <HexFrame size="5.5rem" stroke={CHAMPION_FRAME}>
-              <ChampionArt />
-            </HexFrame>
-          </span>
-          <BadgeTooltip
-            testId="badge-tooltip-reactionChampion"
-            placement="bottom"
-            name={BADGE_COPY.reactionChampion.name}
-            quip={BADGE_COPY.reactionChampion.quip}
-            description={BADGE_COPY.reactionChampion.description}
-            statLine={`${winner.name} · 5회 평균 ${winner.avgMs}ms`}
-            artwork={
-              <HexFrame size="6rem" stroke={CHAMPION_FRAME}>
-                <ChampionArt alt="" />
-              </HexFrame>
-            }
-          />
-        </div>
+        // 리더보드·클랜원과 같은 뱃지를 크게. 시상대 상자가 위를 잘라서 설명표는 아래로 편다.
+        <ReactionChampionBadge
+          memberId={winner.memberId}
+          size="5.5rem"
+          placement="bottom"
+          className="mb-3 cursor-help"
+          frameClassName="drop-shadow-[0_0_18px_rgba(255,224,77,0.55)]"
+        />
       )}
       <p className={`max-w-full truncate text-center font-bold ${rank === 1 ? 'text-lg sm:text-2xl' : 'text-base sm:text-xl'}`}>
         {winner.name}

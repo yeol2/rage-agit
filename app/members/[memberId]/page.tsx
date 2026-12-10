@@ -9,6 +9,7 @@ import { MapRecords } from '@/components/members/MapRecords';
 import { PartnerChemistry } from '@/components/members/PartnerChemistry';
 import { WinBadge } from '@/components/WinBadge';
 import { BADGE_SIZE_LARGE } from '@/components/badges/HexFrame';
+import { ReactionChampionBadge } from '@/components/badges/ReactionChampionBadge';
 import {
   buildWindowStats,
   fetchMemberStandings,
@@ -173,6 +174,7 @@ export default async function MemberDetailPage({
               chipColor="#231F2B"
               className="text-[24px]"
             />
+            <ReactionChampionBadge memberId={member.id} size={BADGE_SIZE_LARGE} />
           </div>
 
           {/* 숫자를 먼저 보고 6각형으로 넘어가는 흐름 — 대시보드가 6각형 위에 온다. */}
