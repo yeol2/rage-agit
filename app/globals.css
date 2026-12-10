@@ -132,3 +132,54 @@ body {
     animation: none;
   }
 }
+
+/* 반응속도 결과 시상대 뒤 광채(2026-12-10). 금빛 빛줄기가 아주 천천히 돌고,
+   가운데 빛무리는 밝기만 은은하게 오르내린다. */
+@keyframes podium-rays-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes podium-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+.podium-rays {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 224, 77, 0.09) 0deg 6deg,
+    rgba(255, 224, 77, 0) 6deg 18deg
+  );
+  mask-image: radial-gradient(circle, #000 10%, transparent 68%);
+  -webkit-mask-image: radial-gradient(circle, #000 10%, transparent 68%);
+  animation: podium-rays-spin 60s linear infinite;
+}
+
+.podium-glow {
+  background: radial-gradient(circle, rgba(255, 210, 90, 0.38), rgba(255, 146, 51, 0.12) 45%, transparent 70%);
+  animation: podium-glow-pulse 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .podium-rays {
+    animation: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .podium-glow {
+    animation: none;
+    transform: translate(-50%, -50%);
+  }
+}
