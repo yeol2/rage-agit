@@ -133,53 +133,56 @@ body {
   }
 }
 
-/* 반응속도 결과 시상대 뒤 광채(2026-12-10). 금빛 빛줄기가 아주 천천히 돌고,
-   가운데 빛무리는 밝기만 은은하게 오르내린다. */
-@keyframes podium-rays-spin {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-@keyframes podium-glow-pulse {
+/* 반응속도 결과 시상대 뒤 광채(2026-12-10). 위에서 내려오는 무대 조명 세 줄기가 천천히
+   흔들리고, 1등 뒤 후광은 밝기만 숨 쉬듯 오르내린다. (회전하는 빛줄기는 어색하다고 해서 바꿈) */
+@keyframes podium-beam-sway {
   0%,
   100% {
-    opacity: 0.55;
-    transform: translate(-50%, -50%) scale(0.96);
+    transform: translateX(-50%) rotate(calc(var(--beam-angle) - 5deg));
   }
   50% {
-    opacity: 0.9;
-    transform: translate(-50%, -50%) scale(1.04);
+    transform: translateX(-50%) rotate(calc(var(--beam-angle) + 5deg));
   }
 }
 
-.podium-rays {
-  background: repeating-conic-gradient(
-    from 0deg,
-    rgba(255, 224, 77, 0.09) 0deg 6deg,
-    rgba(255, 224, 77, 0) 6deg 18deg
-  );
-  mask-image: radial-gradient(circle, #000 10%, transparent 68%);
-  -webkit-mask-image: radial-gradient(circle, #000 10%, transparent 68%);
-  animation: podium-rays-spin 60s linear infinite;
+@keyframes podium-halo-breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
 }
 
-.podium-glow {
-  background: radial-gradient(circle, rgba(255, 210, 90, 0.38), rgba(255, 146, 51, 0.12) 45%, transparent 70%);
-  animation: podium-glow-pulse 5s ease-in-out infinite;
+/* 조명 기구+빛줄기 묶음. 매달린 점(위 가운데)을 축으로 같이 흔들린다. */
+.podium-spot {
+  transform-origin: 50% 0;
+  transform: translateX(-50%) rotate(var(--beam-angle));
+  animation: podium-beam-sway 9s ease-in-out infinite;
+}
+
+.podium-beam {
+  background: linear-gradient(180deg, rgba(255, 236, 170, 0.28), rgba(255, 224, 77, 0.08) 55%, transparent 85%);
+  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+  filter: blur(8px);
+}
+
+.podium-halo {
+  background: radial-gradient(circle, rgba(255, 224, 120, 0.45), rgba(255, 170, 60, 0.16) 40%, transparent 70%);
+  filter: blur(6px);
+  animation: podium-halo-breathe 4.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .podium-rays {
+  .podium-spot,
+  .podium-halo {
     animation: none;
-    transform: translate(-50%, -50%);
   }
 
-  .podium-glow {
-    animation: none;
+  .podium-halo {
     transform: translate(-50%, -50%);
   }
 }
