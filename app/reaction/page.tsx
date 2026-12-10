@@ -40,8 +40,8 @@ function formatDate(iso: string) {
   return `${kst.getUTCMonth() + 1}월 ${kst.getUTCDate()}일`;
 }
 
-// 육각 테두리도 신호등처럼 검정(2026-12-10 사용자 요청).
-const CHAMPION_FRAME = "#000000";
+// 육각 테두리는 신호등 테두리와 같은 짙은 회색 — 검정은 사이트 배경에 묻혀서 안 보였다(2026-12-10 사용자 결정).
+const CHAMPION_FRAME = "#6E6E7A";
 
 // 반응속도 1등 뱃지 그림 — 검정 신호등, 빨강·노랑은 꺼지고 초록불만 켜짐(2026-12-10 사용자 선택).
 function ChampionArt({ alt = '반응속도 1등 뱃지' }: { alt?: string }) {
