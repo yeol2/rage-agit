@@ -40,7 +40,7 @@ function formatDate(iso: string) {
   return `${kst.getUTCMonth() + 1}월 ${kst.getUTCDate()}일`;
 }
 
-// 반응속도 1등 뱃지 그림 — 금색 신호등, 빨강·노랑은 꺼지고 초록불만 켜짐(2026-12-10 사용자 선택).
+// 반응속도 1등 뱃지 그림 — 검정 신호등, 빨강·노랑은 꺼지고 초록불만 켜짐(2026-12-10 사용자 선택).
 function ChampionArt({ alt = '반응속도 1등 뱃지' }: { alt?: string }) {
   return <img src="/badges/reaction-champion.svg" alt={alt} className="h-full w-full" />;
 }
