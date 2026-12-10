@@ -40,6 +40,9 @@ function formatDate(iso: string) {
   return `${kst.getUTCMonth() + 1}월 ${kst.getUTCDate()}일`;
 }
 
+// 육각 테두리도 신호등처럼 검정(2026-12-10 사용자 요청).
+const CHAMPION_FRAME = "#000000";
+
 // 반응속도 1등 뱃지 그림 — 검정 신호등, 빨강·노랑은 꺼지고 초록불만 켜짐(2026-12-10 사용자 선택).
 function ChampionArt({ alt = '반응속도 1등 뱃지' }: { alt?: string }) {
   return <img src="/badges/reaction-champion.svg" alt={alt} className="h-full w-full" />;
@@ -56,7 +59,7 @@ function PodiumColumn({ winner }: { winner: ReactionWinner }) {
         // 마우스를 올리면 다른 뱃지처럼 설명표가 뜬다. 시상대 상자가 위를 잘라서 아래로 편다.
         <div className="group relative mb-3 cursor-help">
           <span className="block drop-shadow-[0_0_18px_rgba(255,224,77,0.55)]">
-            <HexFrame size="5.5rem">
+            <HexFrame size="5.5rem" stroke={CHAMPION_FRAME}>
               <ChampionArt />
             </HexFrame>
           </span>
@@ -68,7 +71,7 @@ function PodiumColumn({ winner }: { winner: ReactionWinner }) {
             description={BADGE_COPY.reactionChampion.description}
             statLine={`${winner.name} · 5회 평균 ${winner.avgMs}ms`}
             artwork={
-              <HexFrame size="6rem">
+              <HexFrame size="6rem" stroke={CHAMPION_FRAME}>
                 <ChampionArt alt="" />
               </HexFrame>
             }

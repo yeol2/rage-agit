@@ -34,7 +34,7 @@ export const BADGE_COPY: Record<BadgeKey, BadgeCopy> = {
   reactionChampion: {
     // 이름은 일부러 초록·노랑 순서가 뒤집혀 있다(2026-12-10 사용자 문구). 오타 아님.
     name: '빨강! 초록! 노랑!',
-    quip: '3...2...1.. 지금!',
+    quip: '3...2...1...',
     description: '반응속도 테스트 1등 (2026년 11월)',
   },
 };
