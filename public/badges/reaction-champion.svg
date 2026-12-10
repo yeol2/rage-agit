@@ -6,9 +6,11 @@
   <rect x="76" y="4" width="104" height="176" rx="30" fill="url(#goldSide)" stroke="#A8660C" stroke-width="3"/>
   <rect x="86" y="12" width="10" height="160" rx="5" fill="#fff" opacity=".28"/>
   <circle cx="128" cy="44" r="26" fill="#4A3410"/>
-  <circle cx="128" cy="44" r="21" fill="#7A2A22"/>
+  <circle cx="128" cy="44" r="21" fill="#C24A3C"/>
+  <circle cx="121" cy="37" r="5" fill="#fff" opacity=".3"/>
   <circle cx="128" cy="92" r="26" fill="#4A3410"/>
-  <circle cx="128" cy="92" r="21" fill="#7A6222"/>
+  <circle cx="128" cy="92" r="21" fill="#D2A535"/>
+  <circle cx="121" cy="85" r="5" fill="#fff" opacity=".3"/>
   <circle cx="128" cy="140" r="46" fill="url(#glow)"/>
   <circle cx="128" cy="140" r="26" fill="#4A3410"/>
   <circle cx="128" cy="140" r="22" fill="url(#green)"/>
