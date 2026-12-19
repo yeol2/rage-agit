@@ -4,6 +4,7 @@ import { assignTeamNumbers, type TeamAssignmentInput } from '@/lib/scrimRoster';
 import { fetchRageScoreMap } from '@/lib/rageScoreMap';
 import { cleanDisplayName, stripTrailingKoreanTag } from '@/lib/memberStats';
 import { formatTeamSheetMessages, sendDiscord } from '@/supabase/functions/_shared/notify.mjs';
+import { writeTeamSheet } from '@/lib/googleSheets';
 
 const TIER_SLOTS = [1, 2, 3, 4] as const;
 
@@ -21,23 +22,37 @@ function sheetName(discordNickname: string | null): string {
   return stripTrailingKoreanTag(cleanDisplayName(discordNickname)).replace(/^ez_/i, '');
 }
 
-// 팀 × 티어 격자를 만들어 디스코드로 보낸다 —
-// 관리자가 그대로 복사해 엑셀 내전 시트에 붙여넣는다. 알림은 곁다리라 웹훅이
-// 없거나 실패해도 팀 구성 자체는 성공으로 돌려준다(업로드·폴링과 같은 규칙).
-async function notifyTeamSheet(
+// 팀 × 티어 격자 — teams[i] = i+1번 팀의 [1~4티어] 시트용 이름.
+function buildTeamGrid(
   rows: { discord_nickname: string | null; tier_slot: number | null; team_number: number | null }[],
   teamCount: number,
-) {
-  // 팀 구성 표는 운영진이 같이 보는 채널로 따로 보낸다. 다른 알림(업로드·폴링)이
-  // 가는 DISCORD_WEBHOOK_URL 은 운영자 개인 채널이라, 전용 주소가 없을 때만 그리로 보낸다.
-  const webhookUrl = process.env.DISCORD_TEAM_SHEET_WEBHOOK_URL || process.env.DISCORD_WEBHOOK_URL;
-  if (!webhookUrl) return;
-
+): string[][] {
   const teams = Array.from({ length: teamCount }, () => ['', '', '', '']);
   for (const row of rows) {
     if (row.team_number === null || row.tier_slot === null) continue;
     teams[row.team_number - 1][row.tier_slot - 1] = sheetName(row.discord_nickname);
   }
+  return teams;
+}
+
+// 구글 내전 시트 "팀(랜덤)" 탭에 바로 써넣는다. 설정이 없거나 실패해도 팀 구성은
+// 성공으로 돌려준다 — 그때는 아래 디스코드 메시지를 복사해 붙여넣으면 된다.
+async function syncTeamSheet(teams: string[][]): Promise<'synced' | 'skipped' | 'failed'> {
+  try {
+    return (await writeTeamSheet(teams)) ? 'synced' : 'skipped';
+  } catch (error) {
+    console.error('[team-assignments] 구글 시트 쓰기 실패', error);
+    return 'failed';
+  }
+}
+
+// 같은 격자를 디스코드로도 보낸다 — 시트 자동 입력이 안 됐을 때 관리자가 복사해
+// 붙여넣는 예비 수단. 알림은 곁다리라 웹훅이 없거나 실패해도 팀 구성은 성공이다.
+async function notifyTeamSheet(teams: string[][]) {
+  // 팀 구성 표는 운영진이 같이 보는 채널로 따로 보낸다. 다른 알림(업로드·폴링)이
+  // 가는 DISCORD_WEBHOOK_URL 은 운영자 개인 채널이라, 전용 주소가 없을 때만 그리로 보낸다.
+  const webhookUrl = process.env.DISCORD_TEAM_SHEET_WEBHOOK_URL || process.env.DISCORD_WEBHOOK_URL;
+  if (!webhookUrl) return;
 
   try {
     // 순서가 중요하다(안내가 위, 표가 아래) — 동시에 보내지 않고 차례로 보낸다.
@@ -121,9 +136,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: '갱신된 명단을 불러오지 못했습니다.' }, { status: 500 });
   }
 
-  await notifyTeamSheet(updatedRows, targetPerTier);
+  const teams = buildTeamGrid(updatedRows, targetPerTier);
+  const [sheetSync] = await Promise.all([syncTeamSheet(teams), notifyTeamSheet(teams)]);
 
   return NextResponse.json({
+    sheetSync,
     entries: updatedRows.map((row) => ({
       id: row.id,
       discordNickname: row.discord_nickname,
