@@ -27,7 +27,7 @@ const response = await fetch(`https://discord.com/api/v10/channels/${channelId}/
     components: [
       {
         type: 1,
-        components: [{ type: 2, style: 1, label: '대기방 명단 뽑기', emoji: { name: '🎧' }, custom_id: 'scrim:pull-voice-roster' }],
+        components: [{ type: 2, style: 1, label: '대기방 명단 뽑기', custom_id: 'scrim:pull-voice-roster' }],
       },
     ],
   }),
