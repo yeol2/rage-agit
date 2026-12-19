@@ -35,6 +35,7 @@ const button = {
   application_id: 'app1',
   token: 'itok',
   guild_id: 'g1',
+  channel_id: 'staff',
   data: { custom_id: 'scrim:pull-voice-roster' },
 };
 
@@ -42,6 +43,24 @@ describe('POST /api/discord/interactions', () => {
   beforeEach(() => {
     vi.stubEnv('DISCORD_PUBLIC_KEY', publicKeyHex);
     vi.stubEnv('DISCORD_BOT_TOKEN', 'bot-token');
+    vi.stubEnv('DISCORD_GUILD_ID', 'g1');
+    vi.stubEnv('DISCORD_STAFF_CHANNEL_ID', 'staff');
+  });
+
+  it.each([
+    ['다른 서버', { guild_id: 'g2' }],
+    ['다른 채널', { channel_id: 'general' }],
+  ])('%s에서 온 버튼은 아무것도 안 하고 거절한다', async (_, override) => {
+    const response = await POST(signedRequest({ ...button, ...override }));
+    expect((await response.json()).data.content).toContain('운영진 채널에서만');
+    expect(waitUntil).not.toHaveBeenCalled();
+  });
+
+  it('서버 ID 설정이 없으면 모든 버튼을 거절한다', async () => {
+    vi.stubEnv('DISCORD_GUILD_ID', '');
+    const response = await POST(signedRequest(button));
+    expect((await response.json()).data.content).toContain('운영진 채널에서만');
+    expect(waitUntil).not.toHaveBeenCalled();
   });
   afterEach(() => {
     vi.unstubAllEnvs();

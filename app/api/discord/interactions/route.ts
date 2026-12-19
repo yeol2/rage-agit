@@ -21,7 +21,18 @@ interface Interaction {
   application_id: string;
   token: string;
   guild_id?: string;
+  channel_id?: string;
   data?: { custom_id?: string };
+}
+
+// 남의 서버에 들어가 있는 봇이라 이중으로 잠근다 — 서명이 맞더라도 우리 서버
+// (DISCORD_GUILD_ID)의 운영진-봇 채널(DISCORD_STAFF_CHANNEL_ID)에서 온 버튼만 처리한다.
+// 서버 ID 가 설정 안 돼 있으면 아무 버튼도 처리하지 않는다.
+function isFromAllowedPlace(interaction: Interaction): boolean {
+  const guildId = process.env.DISCORD_GUILD_ID;
+  const channelId = process.env.DISCORD_STAFF_CHANNEL_ID;
+  if (!guildId || interaction.guild_id !== guildId) return false;
+  return !channelId || interaction.channel_id === channelId;
 }
 
 // 운영진-봇 채널의 "내전대기방 명단 뽑기" 버튼.
@@ -68,6 +79,13 @@ export async function POST(request: Request) {
 
   if (interaction.type === InteractionType.PING) {
     return NextResponse.json({ type: InteractionResponseType.PONG });
+  }
+
+  if (!isFromAllowedPlace(interaction)) {
+    return NextResponse.json({
+      type: InteractionResponseType.CHANNEL_MESSAGE,
+      data: { content: '이 버튼은 RAGE 운영진 채널에서만 쓸 수 있어요.', flags: EPHEMERAL },
+    });
   }
 
   if (interaction.type === InteractionType.MESSAGE_COMPONENT && interaction.data?.custom_id === PULL_VOICE_ROSTER_BUTTON_ID) {
