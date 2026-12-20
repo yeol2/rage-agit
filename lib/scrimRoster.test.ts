@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import {
-  parseRosterFile,
   tierSlot,
   buildRosterEntries,
   sortEntriesByTier,
@@ -14,39 +13,6 @@ import {
   type VipSortInput,
   type RerollInput,
 } from './scrimRoster';
-
-describe('parseRosterFile', () => {
-  it('큰따옴표로 감싼 CSV를 파싱한다', () => {
-    const csv = '"User","Nickname"\n"yeol2.","Ez_Code(98)"\n"hong0551","Ez_Sugar(97)"\n';
-    expect(parseRosterFile(csv)).toEqual([
-      { username: 'yeol2.', nickname: 'Ez_Code(98)' },
-      { username: 'hong0551', nickname: 'Ez_Sugar(97)' },
-    ]);
-  });
-
-  it('따옴표 없는 TXT를 같은 함수로 파싱한다', () => {
-    const txt = 'User,Nickname\nyeol2.,Ez_Code(98)\n';
-    expect(parseRosterFile(txt)).toEqual([{ username: 'yeol2.', nickname: 'Ez_Code(98)' }]);
-  });
-
-  it('빈 줄과 트레일링 뉴라인을 무시한다', () => {
-    const txt = 'User,Nickname\n\nyeol2.,Ez_Code(98)\n\n';
-    expect(parseRosterFile(txt)).toEqual([{ username: 'yeol2.', nickname: 'Ez_Code(98)' }]);
-  });
-
-  it('Nickname 칸이 비어 있으면 null로 둔다', () => {
-    const txt = 'User,Nickname\nyeol2.,\n';
-    expect(parseRosterFile(txt)).toEqual([{ username: 'yeol2.', nickname: null }]);
-  });
-
-  it('헤더만 있으면 빈 배열을 낸다', () => {
-    expect(parseRosterFile('User,Nickname\n')).toEqual([]);
-  });
-
-  it('완전히 빈 파일이면 빈 배열을 낸다', () => {
-    expect(parseRosterFile('')).toEqual([]);
-  });
-});
 
 describe('tierSlot', () => {
   it('0~1.5티어를 1티어 칸에 매핑한다', () => {

@@ -70,22 +70,19 @@ export function formatManualPollMessage({
 const MAX_LISTED_MISSING = 20;
 
 /**
- * 내전 명단 txt 업로드 결과를 알린다.
+ * 디스코드 "대기방 명단 뽑기" 버튼 결과(버튼 답장)를 만든다.
  *
- * **못 찾은 ID 를 이름으로 적는 것이 이 알림의 전부다.** 화면은 못 찾은 사람을
- * 회색 줄로 보여주지만, 관리자는 업로드 직후 팀을 짜느라 그 줄을 지나치기 쉽고
+ * **못 찾은 ID 를 이름으로 적는 것이 이 답장의 핵심이다.** 화면은 못 찾은 사람을
+ * 회색 줄로 보여주지만, 관리자는 명단을 뽑은 직후 팀을 짜느라 그 줄을 지나치기 쉽고
  * 나중에 누구를 등록해야 했는지 되짚기 어렵다. 그래서 ID 를 남긴다 — members 에
  * 등록할 때 그대로 복사해 쓸 수 있어야 하므로 코드 서식으로 감싼다.
  *
- * 전원 확인된 경우에도 보낸다. 업로드가 됐다는 사실 자체가 알림 값이고, 조용하면
- * 웹훅이 죽은 것인지 다 맞은 것인지 구분되지 않는다.
- *
- * missing 은 파일에는 있는데 members 에 없는 사람들이다. 닉네임은 업로드 파일
- * 쪽 값이라 비어 있을 수 있지만, 못 찾은 사람에게는 그것이 유일한 단서다.
+ * missing 은 대기방에는 있는데 members 에 없는 사람들이다. 닉네임은 디스코드
+ * 서버 닉네임이라 비어 있을 수 있지만, 못 찾은 사람에게는 그것이 유일한 단서다.
  */
 export function formatRosterUploadMessage({ totalCount, matchedCount, missing }) {
   const missingCount = totalCount - matchedCount;
-  const lines = [`**내전 명단 업로드 완료** — ${totalCount}명 중 ${matchedCount}명 확인`];
+  const lines = [`**내전 명단 뽑기 완료** — ${totalCount}명 중 ${matchedCount}명 확인`];
 
   if (missingCount === 0) {
     lines.push('전원 클랜원 명단에서 찾았다.');
@@ -102,7 +99,7 @@ export function formatRosterUploadMessage({ totalCount, matchedCount, missing })
     lines.push(`· … 외 ${missing.length - MAX_LISTED_MISSING}명`);
   }
   lines.push('');
-  lines.push('클랜원 명단에 discord_username 을 등록하면 다음 업로드부터 잡힌다.');
+  lines.push('클랜원 명단에 discord_username 을 등록하면 다음에 뽑을 때부터 잡힌다.');
 
   return lines.join('\n');
 }
@@ -168,33 +165,6 @@ export function formatUnlinkedSummary({ scrimDate, players, accounts = [] }) {
     lines.push(`안 묶인 계정: ${accounts.map((ign) => `\`${ign}\``).join(', ')}`);
   }
   return lines.join('\n');
-}
-
-/**
- * "팀 구성" 버튼 결과를 엑셀 내전 시트에 붙여넣을 수 있게 보낸다.
- *
- * 시트는 A열에 (#01)~(#16) 팀 번호가 이미 적혀 있고 B~E열이 팀원1~4 칸이다.
- * 그래서 팀 번호 없이 **한 줄에 한 팀, 칸 사이는 탭**으로만 적는다.
- *
- * **메시지를 두 개로 나눠 보낸다(안내 → 표).** 디스코드에서 표를 옮기는 가장
- * 쉬운 방법이 메시지 우클릭 → "텍스트 복사"인데, 이건 메시지 원문을 통째로
- * 복사한다. 안내 문구나 코드블록 ``` 가 같은 메시지에 있으면 그것까지 딸려와서
- * 시트에 쓰레기 줄이 생긴다 — 그래서 표 메시지에는 표 말고 아무것도 넣지 않는다.
- * 코드블록 없이 보내면 화면에서는 이름 속 `_` 가 기울임으로 보일 수 있지만,
- * "텍스트 복사"는 원문을 가져가므로 붙여넣은 값은 정확하다.
- *
- * 디스코드는 메시지 맨 앞·맨 뒤의 공백(탭 포함)을 잘라낸다(실제로 확인함).
- * 1번 팀 1티어가 비어 있으면 그 줄 전체가 한 칸씩 당겨지므로, 빈 자리는
- * 빈 문자열 대신 `?` 로 채운다.
- *
- * teams[i] 는 i+1번 팀의 1~4티어 순 이름이다. [안내, 표] 순으로 돌려준다.
- */
-export function formatTeamSheetMessages({ teams }) {
-  const rows = teams.map((members) => members.map((name) => name || '?').join('\t'));
-  return [
-    `**팀 구성 완료** — ${teams.length}팀 · 아래 메시지 우클릭 → 텍스트 복사 → 시트 팀원1 칸에서 Ctrl+Shift+V`,
-    rows.join('\n'),
-  ];
 }
 
 // 자동 확정 알림에 우승팀 말고 몇 위까지 적을지.

@@ -27,7 +27,7 @@ export default async function TeamBuilderPage() {
           </div>
 
           <div className="mt-10">
-            {/* RosterBoard는 드래그 상태를 클라이언트에 들고 있다 — 새 명단을 업로드해
+            {/* RosterBoard는 드래그 상태를 클라이언트에 들고 있다 — 새 명단을 뽑아
                 roster.id가 바뀌면 key로 강제 리마운트해서 이전 명단 상태가 새지 않게 한다. */}
             <RosterBoard key={roster?.id ?? 'empty'} roster={roster} />
           </div>

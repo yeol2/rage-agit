@@ -3,7 +3,6 @@ import { getSupabaseServer } from '@/lib/supabaseServer';
 import { assignTeamNumbers, type TeamAssignmentInput } from '@/lib/scrimRoster';
 import { fetchRageScoreMap } from '@/lib/rageScoreMap';
 import { cleanDisplayName, stripTrailingKoreanTag } from '@/lib/memberStats';
-import { formatTeamSheetMessages, sendDiscord } from '@/supabase/functions/_shared/notify.mjs';
 import { writeTeamSheet } from '@/lib/googleSheets';
 
 const TIER_SLOTS = [1, 2, 3, 4] as const;
@@ -43,24 +42,6 @@ async function syncTeamSheet(teams: string[][]): Promise<'synced' | 'skipped' | 
   } catch (error) {
     console.error('[team-assignments] 구글 시트 쓰기 실패', error);
     return 'failed';
-  }
-}
-
-// 같은 격자를 디스코드로도 보낸다 — 시트 자동 입력이 안 됐을 때 관리자가 복사해
-// 붙여넣는 예비 수단. 알림은 곁다리라 웹훅이 없거나 실패해도 팀 구성은 성공이다.
-async function notifyTeamSheet(teams: string[][]) {
-  // 팀 구성 표는 운영진이 같이 보는 채널로 따로 보낸다. 다른 알림(업로드·폴링)이
-  // 가는 DISCORD_WEBHOOK_URL 은 운영자 개인 채널이라, 전용 주소가 없을 때만 그리로 보낸다.
-  const webhookUrl = process.env.DISCORD_TEAM_SHEET_WEBHOOK_URL || process.env.DISCORD_WEBHOOK_URL;
-  if (!webhookUrl) return;
-
-  try {
-    // 순서가 중요하다(안내가 위, 표가 아래) — 동시에 보내지 않고 차례로 보낸다.
-    for (const content of formatTeamSheetMessages({ teams })) {
-      await sendDiscord(webhookUrl, content);
-    }
-  } catch {
-    // 알림 실패는 조용히 넘긴다.
   }
 }
 
@@ -137,7 +118,7 @@ export async function POST(request: Request) {
   }
 
   const teams = buildTeamGrid(updatedRows, targetPerTier);
-  const [sheetSync] = await Promise.all([syncTeamSheet(teams), notifyTeamSheet(teams)]);
+  const sheetSync = await syncTeamSheet(teams);
 
   return NextResponse.json({
     sheetSync,

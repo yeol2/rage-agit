@@ -10,7 +10,7 @@ vi.mock('@vercel/functions', () => ({ waitUntil }));
 vi.mock('@/lib/discordVoice', () => ({ fetchVoiceChannelRoster }));
 vi.mock('@/lib/rosterImport', () => ({
   importRoster,
-  rosterSummaryMessage: () => '**내전 명단 업로드 완료** — 2명 중 2명 확인',
+  rosterSummaryMessage: () => '**내전 명단 뽑기 완료** — 2명 중 2명 확인',
 }));
 
 import { POST } from './route';
