@@ -22,12 +22,12 @@ if (!token) {
 const response = await fetch(`https://discord.com/api/v10/channels/${channelId}/messages`, {
   method: 'POST',
   headers: { Authorization: `Bot ${token}`, 'Content-Type': 'application/json' },
+  // 안내 글 없이 버튼만 둔다 — 운영진 채널에 깔끔하게 고정해 두는 용도.
   body: JSON.stringify({
-    content: '**내전 명단 뽑기**\n🤟ㅣ내전대기방에 들어와 있는 사람으로 사이트 팀 구성 명단을 새로 만들어요.',
     components: [
       {
         type: 1,
-        components: [{ type: 2, style: 1, label: '대기방 명단 뽑기', emoji: { name: '🎧' }, custom_id: 'scrim:pull-voice-roster' }],
+        components: [{ type: 2, style: 1, label: '대기방 명단 뽑기', custom_id: 'scrim:pull-voice-roster' }],
       },
     ],
   }),
@@ -37,4 +37,5 @@ if (!response.ok) {
   console.error('실패', response.status, await response.text());
   process.exit(1);
 }
-console.log('버튼 메시지를 올렸어요. 디스코드에서 메시지를 고정해 두세요.');
+const message = await response.json();
+console.log(`버튼 메시지를 올렸어요(메시지 ID ${message.id}). 디스코드에서 메시지를 고정해 두세요.`);

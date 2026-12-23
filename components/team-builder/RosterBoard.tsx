@@ -19,7 +19,6 @@ import {
 } from '@/lib/memberStats';
 import { VipCrown } from '@/components/VipCrown';
 import { RoundSheet } from '@/components/team-builder/RoundSheet';
-import { RosterUploadForm } from '@/components/team-builder/RosterUploadForm';
 import { NAMEPLATE_HEIGHT, NAMEPLATE_WIDTH } from '@/lib/teamBuilderLayout';
 import { useAdmin } from '@/components/admin/AdminProvider';
 
@@ -274,10 +273,7 @@ export function RosterBoard({ roster }: { roster: Roster | null }) {
           </span>{' '}
           티어 테이블
         </h2>
-        <div className="mt-10">
-          <RosterUploadForm />
-        </div>
-        <p className="mt-10 text-menu">아직 업로드된 명단이 없습니다. 파일을 업로드하세요.</p>
+        <p className="mt-10 text-menu">아직 명단이 없습니다. 디스코드 운영진-봇 채널에서 '대기방 명단 뽑기'를 누르세요.</p>
 
         <div aria-hidden="true" className="mt-16 border-t border-white/10" />
 
@@ -667,10 +663,7 @@ export function RosterBoard({ roster }: { roster: Roster | null }) {
         </span>{' '}
         티어 테이블
       </h2>
-      <div className="mt-10">
-        <RosterUploadForm />
-      </div>
-      <div className="mt-6 flex items-center justify-between">
+      <div className="mt-10 flex items-center justify-between">
         <p className="hud text-xs text-menu">
           마지막 갱신: {new Date(roster.fetchedAt).toLocaleString('ko-KR')}
         </p>

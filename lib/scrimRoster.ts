@@ -32,59 +32,6 @@ export interface ParsedRosterRow {
   nickname: string | null;
 }
 
-// CSV(큰따옴표로 감쌈)와 TXT(안 감쌈)를 같은 함수로 처리한다.
-// 따옴표가 아예 없는 줄은 inQuotes 가 한 번도 안 켜지므로 그냥 콤마 분리와 같다.
-function splitDelimitedLine(line: string): string[] {
-  const values: string[] = [];
-  let current = '';
-  let inQuotes = false;
-
-  for (let i = 0; i < line.length; i++) {
-    const char = line[i];
-    if (inQuotes) {
-      if (char === '"') {
-        if (line[i + 1] === '"') {
-          current += '"';
-          i++;
-        } else {
-          inQuotes = false;
-        }
-      } else {
-        current += char;
-      }
-    } else if (char === '"') {
-      inQuotes = true;
-    } else if (char === ',') {
-      values.push(current);
-      current = '';
-    } else {
-      current += char;
-    }
-  }
-  values.push(current);
-  return values;
-}
-
-export function parseRosterFile(text: string): ParsedRosterRow[] {
-  const lines = text
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0);
-
-  if (lines.length === 0) return [];
-
-  return lines
-    .slice(1) // 헤더(User,Nickname) 건너뛴다
-    .map((line) => {
-      const [username, nickname] = splitDelimitedLine(line);
-      return {
-        username: (username ?? '').trim(),
-        nickname: nickname && nickname.trim() ? nickname.trim() : null,
-      };
-    })
-    .filter((row) => row.username.length > 0);
-}
-
 // 이 클랜은 0티어가 최상위. 0~1.5→1티어, 2~2.5→2티어, 3~3.5→3티어, 4~5→4티어 칸.
 // 16명 미달/초과 보정은 여기서 하지 않는다 — 2단계에서 사람이 손으로 조정한다.
 export function tierSlot(tier: number): 1 | 2 | 3 | 4 {
@@ -128,7 +75,7 @@ export function buildRosterEntries(
         matched: false,
       };
     }
-    // 매칭된 사람은 클랜원 DB에 등록된 닉네임을 쓴다 — 업로드 파일의 Nickname 칸은
+    // 매칭된 사람은 클랜원 DB에 등록된 닉네임을 쓴다 — 디스코드 서버 닉네임은
     // 디스코드 서버 닉네임 설정 여부에 따라 비어 있을 수 있어 믿을 수 없다.
     return {
       discordUsername: row.username,

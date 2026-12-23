@@ -11,7 +11,7 @@ declare module '@/supabase/functions/_shared/notify.mjs' {
   }): string;
 
   /**
-   * 내전 명단 업로드 결과의 디스코드 알림 문구를 만든다.
+   * 대기방 명단 뽑기 결과(버튼 답장) 문구를 만든다.
    * missing 은 파일에는 있는데 members 에서 못 찾은 사람들이다.
    */
   export function formatRosterUploadMessage(args: {
@@ -39,13 +39,6 @@ declare module '@/supabase/functions/_shared/notify.mjs' {
     /** 실제로 뛴 PUBG 닉 목록 — 묶을 때 복사해 쓰라고 따로 적는다. */
     accounts?: string[];
   }): string;
-
-  /**
-   * "팀 구성" 결과를 [안내, 탭 구분 표] 두 메시지로 만든다. 표 메시지는
-   * 우클릭 → 텍스트 복사로 통째로 옮기도록 표 말고 아무것도 없다.
-   * teams[i] 는 i+1번 팀의 1~4티어 순 이름이다.
-   */
-  export function formatTeamSheetMessages(args: { teams: string[][] }): [string, string];
 
   /** 목·일 자동 폴링 크론이 4경기를 잡고 확정·저장한 결과 알림. teams 는 standing 순. */
   export function formatAutoConfirmMessage(args: {

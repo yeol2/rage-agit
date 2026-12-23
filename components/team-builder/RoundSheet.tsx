@@ -249,7 +249,7 @@ export function RoundSheet({
             // 폴링은 씨앗을 고르는 데 로스터가 필요하다(라운드 1은 아직 매치가
             // 없어 참가자를 알 길이 없다). 명단이 없으면 누를 수 없다.
             disabled={polling || !rosterId}
-            title={!rosterId ? '명단을 먼저 업로드해야 폴링할 수 있습니다' : undefined}
+            title={!rosterId ? '명단을 먼저 뽑아야 폴링할 수 있습니다' : undefined}
             className="rounded-md border border-accent bg-accent px-4 py-2 text-sm font-bold text-background disabled:cursor-not-allowed disabled:opacity-40"
           >
             {polling ? `폴링 중… (${pollAttempt}번째 시도)` : '폴링'}
